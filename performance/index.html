@@ -7,7 +7,7 @@
   <meta name="description" content="Crie sua vida e explore a cidade 3D de RICK MENS.">
   <title>RICK MENS: A REVOLUÇÃO DOS JOGOS MOBILE</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css">
+
   <link rel="stylesheet" href="./hud_responsive.css">
   <script type="importmap">
     {"imports":{"three":"../vendor/three.module.js","three/addons/":"../vendor/addons/"}}
@@ -75,6 +75,16 @@
       </div>
     </div>
   </div>
-  <script type="module" src="./main.js"></script>
+  <script>
+(async () => {
+ if (!('serviceWorker' in navigator) || !('DecompressionStream' in window)) throw new Error('Atualize o navegador para abrir esta versão.');
+ await navigator.serviceWorker.register('./performance-sw.js');
+ await navigator.serviceWorker.ready;
+ if (!navigator.serviceWorker.controller) { location.reload(); return; }
+ const style=document.createElement('link'); style.rel='stylesheet'; style.href='./styles.css';
+ document.head.insertBefore(style,document.querySelector('link[href="./hud_responsive.css"]'));
+ await import('./main.js');
+})().catch(error=>{console.error(error); const msg=document.createElement('div'); msg.textContent='Não foi possível iniciar o jogo: '+error.message; document.body.appendChild(msg);});
+</script>
 </body>
 </html>
