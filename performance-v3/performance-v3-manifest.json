@@ -1,0 +1,283 @@
+{
+  "route": "performance-v3/",
+  "build_id": "dcc616ee2079",
+  "shared_site_root": "../ (vendor/ and assets/ already at repository root)",
+  "virtual_files": {
+    "engine/asset_pack_loader.js": [
+      "_parts/engine__asset_pack_loader_js.0.txt",
+      "_parts/engine__asset_pack_loader_js.1.txt"
+    ],
+    "engine/audio.js": [
+      "_parts/engine__audio_js.0.txt"
+    ],
+    "engine/car_pack_fleet.js": [
+      "_parts/engine__car_pack_fleet_js.0.txt",
+      "_parts/engine__car_pack_fleet_js.1.txt"
+    ],
+    "engine/core.js": [
+      "_parts/engine__core_js.0.txt",
+      "_parts/engine__core_js.1.txt"
+    ],
+    "engine/interactions.js": [
+      "_parts/engine__interactions_js.0.txt",
+      "_parts/engine__interactions_js.1.txt"
+    ],
+    "engine/life_mode.js": [
+      "_parts/engine__life_mode_js.0.txt",
+      "_parts/engine__life_mode_js.1.txt",
+      "_parts/engine__life_mode_js.2.txt"
+    ],
+    "engine/minimap.js": [
+      "_parts/engine__minimap_js.0.txt",
+      "_parts/engine__minimap_js.1.txt"
+    ],
+    "engine/player.js": [
+      "_parts/engine__player_js.0.txt",
+      "_parts/engine__player_js.1.txt"
+    ],
+    "engine/textures.js": [
+      "_parts/engine__textures_js.0.txt",
+      "_parts/engine__textures_js.1.txt"
+    ],
+    "engine/vehicles.js": [
+      "_parts/engine__vehicles_js.0.txt",
+      "_parts/engine__vehicles_js.1.txt",
+      "_parts/engine__vehicles_js.2.txt"
+    ],
+    "engine/world.js": [
+      "_parts/engine__world_js.0.txt",
+      "_parts/engine__world_js.1.txt",
+      "_parts/engine__world_js.2.txt",
+      "_parts/engine__world_js.3.txt",
+      "_parts/engine__world_js.4.txt",
+      "_parts/engine__world_js.5.txt",
+      "_parts/engine__world_js.6.txt"
+    ],
+    "engine/world_city_pro.js": [
+      "_parts/engine__world_city_pro_js.0.txt",
+      "_parts/engine__world_city_pro_js.1.txt",
+      "_parts/engine__world_city_pro_js.2.txt"
+    ],
+    "main.js": [
+      "_parts/main_js.0.txt",
+      "_parts/main_js.1.txt",
+      "_parts/main_js.2.txt",
+      "_parts/main_js.3.txt"
+    ],
+    "styles.css": [
+      "_parts/styles_css.0.txt",
+      "_parts/styles_css.1.txt"
+    ]
+  },
+  "parts": [
+    {
+      "path": "_parts/engine__asset_pack_loader_js.0.txt",
+      "chars": 4000,
+      "sha256": "84371c86d56a0ede95a8b9b51b31308d62a9ca1825e063b5269ecc552ec77c3e"
+    },
+    {
+      "path": "_parts/engine__asset_pack_loader_js.1.txt",
+      "chars": 2216,
+      "sha256": "a04992f997c6820c97e6ca318627e018a23e85a05ddd8dd30205c8114439ffbc"
+    },
+    {
+      "path": "_parts/engine__audio_js.0.txt",
+      "chars": 2088,
+      "sha256": "e3f16d659425c9a8a1926cc0c1d129492c0a94437da507a33714e5560ef996f5"
+    },
+    {
+      "path": "_parts/engine__car_pack_fleet_js.0.txt",
+      "chars": 4000,
+      "sha256": "c4c7581bd7b356e413fe7b9b9dd6628572c0e27105fe4dde292ce3eba44c37ae"
+    },
+    {
+      "path": "_parts/engine__car_pack_fleet_js.1.txt",
+      "chars": 320,
+      "sha256": "bddda8074e6e5f966bc322336d216ea732712289a997e0eda51d24caa279a4c1"
+    },
+    {
+      "path": "_parts/engine__core_js.0.txt",
+      "chars": 4000,
+      "sha256": "dd9bd559b1b60a31ada89ce4f519dadd1d060cb815bf8bd6b40cf5d6da3c180a"
+    },
+    {
+      "path": "_parts/engine__core_js.1.txt",
+      "chars": 376,
+      "sha256": "0f49f5159aae9ab70f0f1d5b388d635d52d309b068fa51319d29537e1b0afc8b"
+    },
+    {
+      "path": "_parts/engine__interactions_js.0.txt",
+      "chars": 4000,
+      "sha256": "e7a5b12e83112277b8fc403b8240c71c3999077592b8ad278ff81a05f8dfc843"
+    },
+    {
+      "path": "_parts/engine__interactions_js.1.txt",
+      "chars": 260,
+      "sha256": "688623c6ad819fda90b4a99af3dc5e6621abecfac4fd2a0a7cfaba81dade41a8"
+    },
+    {
+      "path": "_parts/engine__life_mode_js.0.txt",
+      "chars": 4000,
+      "sha256": "c7260237715dc3c26eb616114b1ffe71de60ea6ee165ba252478042e171f0aed"
+    },
+    {
+      "path": "_parts/engine__life_mode_js.1.txt",
+      "chars": 4000,
+      "sha256": "292561640b6739567fba29430a622615f06a8a296ae6564aea7056e65309e81c"
+    },
+    {
+      "path": "_parts/engine__life_mode_js.2.txt",
+      "chars": 1856,
+      "sha256": "99dc52512febdc903b6ab83e830475f1cf5e08ffdf181946aafd7a408b5f977b"
+    },
+    {
+      "path": "_parts/engine__minimap_js.0.txt",
+      "chars": 4000,
+      "sha256": "f193587f6625fcc4c4b0e71c7233bdaf6948a22473d5a009219486fd3ffdadca"
+    },
+    {
+      "path": "_parts/engine__minimap_js.1.txt",
+      "chars": 3684,
+      "sha256": "9fb8d21b7a9b47436fce8e09e646a0c4db13160169005eba88fc70bf0fa88aa1"
+    },
+    {
+      "path": "_parts/engine__player_js.0.txt",
+      "chars": 4000,
+      "sha256": "c2ed5681bbc473864a1b952540dfa32f8a1380e94e235eb11ca72aef242f54cc"
+    },
+    {
+      "path": "_parts/engine__player_js.1.txt",
+      "chars": 3640,
+      "sha256": "e07245f680078edfab53461fd61c55e242c9e13ed4f11b433c9ed8bfa9ea056b"
+    },
+    {
+      "path": "_parts/engine__textures_js.0.txt",
+      "chars": 4000,
+      "sha256": "6d4995177e0c793f03db800f6b6660606ec6b127a791b3e15faed151cf8cea03"
+    },
+    {
+      "path": "_parts/engine__textures_js.1.txt",
+      "chars": 276,
+      "sha256": "a52f012314c3ae8c9eed898540e51bba424a7221d3b5751dcdf587d208ed2ff1"
+    },
+    {
+      "path": "_parts/engine__vehicles_js.0.txt",
+      "chars": 4000,
+      "sha256": "01a7202e1be8d8dfd6e62b5d0d0b31f7eaff278d16c6ff96f38945271e8ea8fa"
+    },
+    {
+      "path": "_parts/engine__vehicles_js.1.txt",
+      "chars": 4000,
+      "sha256": "d84b92a79d73bad0e9d24cd27ae1d9cb5fbff9501ae01d137456540c28bd4778"
+    },
+    {
+      "path": "_parts/engine__vehicles_js.2.txt",
+      "chars": 712,
+      "sha256": "0993795d9d19ed1c817e2994c4c1dcb376a2e6b73b4fd568c4b2f2285ebae445"
+    },
+    {
+      "path": "_parts/engine__world_js.0.txt",
+      "chars": 4000,
+      "sha256": "5625e52554cef186efc2d9e6b2be105948c3ecd662c85ba99029ab8fe608d0b7"
+    },
+    {
+      "path": "_parts/engine__world_js.1.txt",
+      "chars": 4000,
+      "sha256": "f09df2a00e253ff0600d5a9f15b3c19b4a7b88eb2a11dd9f21d09a4ded26e158"
+    },
+    {
+      "path": "_parts/engine__world_js.2.txt",
+      "chars": 4000,
+      "sha256": "af04608616047ee90af229f8957e957407218b40aade106b7697521e179b6430"
+    },
+    {
+      "path": "_parts/engine__world_js.3.txt",
+      "chars": 4000,
+      "sha256": "16911bcc4155eb3e74c64cc5cb61b4ade5a3c6df5ab140de31b1e87d64416cf0"
+    },
+    {
+      "path": "_parts/engine__world_js.4.txt",
+      "chars": 4000,
+      "sha256": "032c412eedcf08c71235c9cce49fef2e4fcb571440b83b5c9efdac5482193d63"
+    },
+    {
+      "path": "_parts/engine__world_js.5.txt",
+      "chars": 4000,
+      "sha256": "89a55e561244fc5feb7ffd73d83d8b540c07da60a86f6d952db1f158f465f6df"
+    },
+    {
+      "path": "_parts/engine__world_js.6.txt",
+      "chars": 2172,
+      "sha256": "01fff8dca0e0385055cad897ae162cffb8e3bed9962a7ec328dbc134786f491b"
+    },
+    {
+      "path": "_parts/engine__world_city_pro_js.0.txt",
+      "chars": 4000,
+      "sha256": "ee0342625087a22822f48f7c09ce2cf1f0fb55e88fc9069af41d1a2411ba12bf"
+    },
+    {
+      "path": "_parts/engine__world_city_pro_js.1.txt",
+      "chars": 4000,
+      "sha256": "31d2199b4df1cc8e940d367174eea441ac5f6d6c51a15425dc2a8e0bf06bed1e"
+    },
+    {
+      "path": "_parts/engine__world_city_pro_js.2.txt",
+      "chars": 2100,
+      "sha256": "9a6fe4f762de73436fbef4cb5c6503a488d9e594d32b58d3ab794cc02c7b4918"
+    },
+    {
+      "path": "_parts/main_js.0.txt",
+      "chars": 4000,
+      "sha256": "ee117560bc484356c98d37ed486ae135f93437156c7a779833cfa62cbeb41356"
+    },
+    {
+      "path": "_parts/main_js.1.txt",
+      "chars": 4000,
+      "sha256": "961eae17bad8609fc3e213e2cffe13c6760c9ccab6100de5dc3ad7c358b05700"
+    },
+    {
+      "path": "_parts/main_js.2.txt",
+      "chars": 4000,
+      "sha256": "4ef247a2c2bb3ae2161cf5a421294f1c4777a9eb472d54747dbc622bdd6671b2"
+    },
+    {
+      "path": "_parts/main_js.3.txt",
+      "chars": 2152,
+      "sha256": "a1609847bb55ec0576961657cbbb1e92614122a718e98e7dc8ea8e6a1d3e83b4"
+    },
+    {
+      "path": "_parts/styles_css.0.txt",
+      "chars": 4000,
+      "sha256": "8f0c7b10da308c6e33403992f86ec2e04f84819bf022d8af80bc1f044fae387f"
+    },
+    {
+      "path": "_parts/styles_css.1.txt",
+      "chars": 1024,
+      "sha256": "86edd1503764c47600cef935f9828fdf18124b9b4dc3b6dc939786ecaf7791a2"
+    }
+  ],
+  "source_files": [
+    "main.js",
+    "engine/asset_pack_loader.js",
+    "engine/audio.js",
+    "engine/car_pack_fleet.js",
+    "engine/core.js",
+    "engine/interactions.js",
+    "engine/life_mode.js",
+    "engine/minimap.js",
+    "engine/player.js",
+    "engine/textures.js",
+    "engine/vehicles.js",
+    "engine/world.js",
+    "engine/world_city_pro.js",
+    "styles.css",
+    "hud_responsive.css",
+    "index.html"
+  ],
+  "notes": [
+    "Upload all staging contents under performance-v3/ only; do not upload vendor/ or assets/.",
+    "The worker scope is performance-v3/ and virtualizes only mapped JS/CSS files.",
+    "The engine references shared root assets/vendor using ../../ from engine/; import-map aliases use ../ from index.html.",
+    "Profile, settings, and life-mode localStorage keys are namespaced for performance-v3."
+  ]
+}
