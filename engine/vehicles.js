@@ -190,6 +190,21 @@ export function createVehicle(scene) {
   const right = new THREE.Vector3();
   const MAX_STEER = 0.58;
   let detailedVisual = null;
+  let detailedWheelBindings = [];
+
+  function collectDetailedWheels(model) {
+    const bindings = [];
+    model.traverse(object => {
+      const name = String(object.name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (!name.startsWith('wheel')) return;
+      const code = name.slice(5);
+      const isFront = /^(?:fl|fr|frontleft|frontright)/.test(code);
+      const isRear = /^(?:rl|rr|rearleft|rearright|backleft|backright)/.test(code);
+      if (!isFront && !isRear) return;
+      bindings.push({ object, baseX: object.rotation.x, baseY: object.rotation.y, isFront });
+    });
+    return bindings;
+  }
 
   function releaseProceduralVisual(model) {
     if (!model?.userData?.fleetProcedural) return;
@@ -215,6 +230,7 @@ export function createVehicle(scene) {
     if (model.parent !== root) root.add(model);
     model.visible = true;
     detailedVisual = model;
+    detailedWheelBindings = collectDetailedWheels(model);
     return true;
   }
 
@@ -341,6 +357,10 @@ export function createVehicle(scene) {
 
     wheelSpin += speed.value * dt / activeWheelRadius;
     for (const wheel of wheels) wheel.roll.rotation.x = wheelSpin;
+    for (const binding of detailedWheelBindings) {
+      binding.object.rotation.x = binding.baseX + wheelSpin;
+      if (binding.isFront) binding.object.rotation.y = binding.baseY - steerAngle * 0.72;
+    }
     const braking = brake > 0.05;
     tailMat.emissive.setHex(braking ? 0xff1308 : 0x260000);
     tailMat.emissiveIntensity = braking ? 2.8 : 0.45;
@@ -360,6 +380,7 @@ export function createVehicle(scene) {
     });
     for (const geometry of geometries) geometry.dispose();
     for (const material of materials) material.dispose();
+    detailedWheelBindings = [];
   }
 
   // Default configuration matches the original dimensions and paint.

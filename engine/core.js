@@ -24,11 +24,17 @@ const CAMERA_MODES = [
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
+// Render cost is intentionally bounded, especially on phones. The mobile
+// pixel budget below is a ceiling, not a promise that every device will be hitch-free.
 const QUALITY_PRESETS = {
-  low: { pixelRatio: 1, exposure: 0.9, shadowSize: 512, shadowReach: 24, shadowFar: 85, shadowRadius: 1.5 },
-  medium: { pixelRatio: 1.25, exposure: 0.96, shadowSize: 768, shadowReach: 34, shadowFar: 125, shadowRadius: 2.5 },
-  high: { pixelRatio: 1.5, exposure: 1.0, shadowSize: 1024, shadowReach: 44, shadowFar: 160, shadowRadius: 3.5 },
+  low:    { pixelRatio: 0.85, mobilePixelRatio: 0.75, exposure: 0.9,  shadowSize: 512, shadowReach: 24, shadowFar: 85,  shadowRadius: 1.5 },
+  normal: { pixelRatio: 1.25, mobilePixelRatio: 1.0,  exposure: 0.96, shadowSize: 768, shadowReach: 34, shadowFar: 125, shadowRadius: 2.5 },
+  super:  { pixelRatio: 1.5,  mobilePixelRatio: 1.15, exposure: 1.0,  shadowSize: 1024, shadowReach: 44, shadowFar: 160, shadowRadius: 3.5 },
 };
+
+// Accept previous names so existing callers keep working while the UI can use
+// the requested low / normal / super labels.
+const QUALITY_ALIASES = { medium: 'normal', high: 'super' };
 
 function createSunsetSky() {
   const canvas = document.createElement('canvas');
@@ -116,15 +122,16 @@ export function createCore(canvas) {
   const desiredTarget = new THREE.Vector3();
   const turboFov = { value: camera.fov };
   const modeState = { index: 0, initialized: false };
-  let quality = 'medium';
+  let quality = 'normal';
 
-  /** Change rendering cost and shadow coverage at runtime: core.setQuality('low'|'medium'|'high'). */
+  /** Change rendering cost and shadow coverage at runtime: low / normal / super. */
   function setQuality(level) {
-    const preset = QUALITY_PRESETS[level];
-    if (!preset) throw new RangeError(`Unknown quality "${level}". Use low, medium, or high.`);
-    quality = level;
+    const normalizedLevel = QUALITY_ALIASES[level] || level;
+    const preset = QUALITY_PRESETS[normalizedLevel];
+    if (!preset) throw new RangeError(`Unknown quality "${level}". Use low, normal, or super.`);
+    quality = normalizedLevel;
     renderer.toneMappingExposure = preset.exposure;
-    renderer.shadowMap.enabled = level !== 'low';
+    renderer.shadowMap.enabled = normalizedLevel !== 'low';
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     sun.shadow.mapSize.set(preset.shadowSize, preset.shadowSize);
     sun.shadow.camera.left = -preset.shadowReach;
@@ -184,7 +191,16 @@ export function createCore(canvas) {
   function resize() {
     const width = Math.max(1, canvas.clientWidth || window.innerWidth || 1);
     const height = Math.max(1, canvas.clientHeight || window.innerHeight || 1);
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, QUALITY_PRESETS[quality].pixelRatio, 1.5);
+    const preset = QUALITY_PRESETS[quality];
+    const qualityCap = mobile ? preset.mobilePixelRatio : preset.pixelRatio;
+    const requestedRatio = Math.min(window.devicePixelRatio || 1, qualityCap, 1.5);
+    // Bound framebuffer pixels so high-DPI phones and unusually large canvases
+    // do not multiply fill-rate and memory costs without limit.
+    const maxFramebufferPixels = mobile ? 1_500_000 : 4_000_000;
+    const canvasPixels = width * height * requestedRatio * requestedRatio;
+    const pixelRatio = canvasPixels > maxFramebufferPixels
+      ? requestedRatio * Math.sqrt(maxFramebufferPixels / canvasPixels)
+      : requestedRatio;
     renderer.setPixelRatio(pixelRatio);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
