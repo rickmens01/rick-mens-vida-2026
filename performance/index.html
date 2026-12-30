@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101722">
+  <meta name="description" content="Crie sua vida e explore a cidade 3D de RICK MENS.">
+  <title>RICK MENS: A REVOLUÇÃO DOS JOGOS MOBILE</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./hud_responsive.css">
+  <script type="importmap">
+    {"imports":{"three":"../vendor/three.module.js","three/addons/":"../vendor/addons/"}}
+  </script>
+</head>
+<body>
+  <canvas id="game" aria-label="Cidade 3D para dirigir e explorar a pé"></canvas>
+  <main id="intro" class="intro-screen" aria-label="Tela inicial RICK MENS">
+    <div class="intro-glow"></div>
+    <section class="intro-card">
+      <div class="brand-mark">RM<span>·</span></div>
+      <p class="eyebrow">UMA NOVA VIDA COMEÇA AQUI</p>
+      <h1>RICK MENS</h1>
+      <h2>A REVOLUÇÃO<br>DOS JOGOS MOBILE</h2>
+      <p class="intro-copy">Uma cidade aberta. Suas escolhas. Sua história.</p>
+      <div class="intro-actions">
+        <button id="enter-game" class="primary-cta">ENTRAR <span aria-hidden="true">›</span></button>
+        <button id="continue-game" class="secondary-cta" hidden>CONTINUAR VIDA</button>
+      </div>
+      <p class="intro-foot">MODO VIDA · CIDADE ABERTA · RICK MENS</p>
+    </section>
+    <section id="life-creator" class="creator-card" hidden aria-labelledby="creator-title">
+      <button type="button" id="back-intro" class="back-button" aria-label="Voltar">‹ VOLTAR</button>
+      <p class="eyebrow">SEU PRÓXIMO CAPÍTULO</p>
+      <h2 id="creator-title">Crie sua vida</h2>
+      <p class="creator-copy">Escolha quem você quer ser na cidade.</p>
+      <form id="life-form">
+        <label>Nome do personagem<input id="profile-name" name="name" type="text" maxlength="24" placeholder="Como vamos te chamar?" autocomplete="given-name" required></label>
+        <div class="form-row">
+          <label>Idade<input id="profile-age" name="age" type="number" min="13" max="99" inputmode="numeric" placeholder="18" required></label>
+          <label>Trabalho inicial<select id="profile-job" name="job" required><option value="">Escolha</option><option>Entregador</option><option>Motorista</option><option>Mecânico</option><option>Empreendedor</option><option>Explorador</option></select></label>
+        </div>
+        <label>Seu objetivo na cidade<select id="profile-goal" name="goal"><option>Construir uma carreira</option><option>Juntar dinheiro</option><option>Explorar a cidade</option><option>Viver sem pressa</option></select></label>
+        <button class="primary-cta create-cta" type="submit">COMEÇAR MINHA VIDA <span aria-hidden="true">›</span></button>
+      </form>
+      <p class="creator-foot">Seu perfil fica salvo neste aparelho.</p>
+    </section>
+  </main>
+  <div class="hud">
+    <header><strong>RICK MENS <small>CIDADE LIVRE 3D</small></strong>
+      <div class="tools"><button id="fullscreen">TELA CHEIA</button><button id="camera">CÂMERA: PERTO</button><button id="sound" aria-pressed="false">SOM: DESLIGADO</button><label class="quality-control" for="quality-select">GRÁFICOS <select id="quality-select" aria-label="Qualidade gráfica"><option value="low">Baixa</option><option value="medium">Normal</option><option value="high">Super</option></select></label><button id="life-toggle" aria-pressed="true">MODO VIDA: ATIVO</button></div>
+    </header>
+    <div class="speed"><span>VELOCIDADE</span><b id="speed">0</b><span>KM/H</span></div>
+    <div class="location" id="location" aria-live="polite">DIRIGINDO</div>
+    <div class="city-status" id="city-status" aria-live="polite">Missão: entrega disponível · Procurado: ☆☆☆</div>
+    <section id="life-panel" class="life-panel" aria-label="Progresso do Modo Vida" hidden><strong>VIDA</strong><span id="life-stats"></span><span id="life-objective"></span></section>
+    <label class="sensitivity">SENSIBILIDADE <output id="sensitivityValue">1.0×</output><input id="sensitivity" type="range" min="0.5" max="1.8" step="0.1" value="1" aria-label="Sensibilidade da direção"></label>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <section id="garage-panel" class="garage-panel" aria-label="Garagem e seleção de veículo" hidden>
+      <div class="panel-heading"><strong>GARAGEM RICK</strong><span>360 configurações</span></div>
+      <label for="vehicle-search">Buscar nos 360 carros</label>
+      <input id="vehicle-search" type="search" placeholder="Nome, marca ou código RM-001" autocomplete="off" aria-label="Buscar veículos no catálogo">
+      <label for="vehicle-select">Veículo</label>
+      <select id="vehicle-select" aria-label="Selecionar configuração de veículo"></select>
+      <label class="color-row" for="vehicle-color">Cor livre <input id="vehicle-color" type="color" value="#2366a8" aria-label="Cor do veículo"></label>
+      <p id="garage-status" aria-live="polite">Escolha uma configuração.</p>
+    </section>
+    <div class="bottom">
+      <div class="joystick-wrap"><span id="move-hint">DIREÇÃO</span><div id="joystick" class="joystick" aria-label="Joystick de direção ou caminhada"><div id="knob" class="knob"></div></div></div>
+      <div class="actions">
+        <button id="action" class="action-button" hidden>INTERAGIR</button>
+        <button data-key="jump" id="jump" class="jump">PULAR</button>
+        <button data-key="turbo" class="turbo">TURBO</button>
+        <div class="pedals"><button data-key="brake">FREIO / RÉ</button><button data-key="throttle" class="accelerate">ACELERAR</button></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
